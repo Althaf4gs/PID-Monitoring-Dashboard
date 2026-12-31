@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #111111;
+  --bg-panel: #1c1c1c;
+  --bg-panel-elevated: #232323;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #0003f0;
+  --accent-hover: #1417ff;
+  --accent-stroke: #4c54ff;
+  --accent-soft: rgba(0, 3, 240, 0.22);
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #76767f;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom clean range slider matching #0003f0 theme */
+  input[type='range'].pid-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+    background: #2c2c30;
+  }
+
+  input[type='range'].pid-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #f5f5f7;
+    border: 3px solid #0003f0;
+    cursor: pointer;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input[type='range'].pid-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  input[type='range'].pid-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgba(76, 84, 255, 0.45);
+  }
+
+  input[type='range'].pid-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #f5f5f7;
+    border: 3px solid #0003f0;
+    cursor: pointer;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input[type='range'].pid-slider::-moz-range-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  /* Clean number input spinner removal */
+  input[type='number'].no-spinner::-webkit-inner-spin-button,
+  input[type='number'].no-spinner::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'].no-spinner {
+    -moz-appearance: textfield;
+  }
+
+  /* Subtle dark scrollbar for error history table */
+  .dark-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .dark-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .dark-scroll::-webkit-scrollbar-thumb {
+    background: #2f2f35;
+    border-radius: 9999px;
+  }
+
+  .dark-scroll::-webkit-scrollbar-thumb:hover {
+    background: #404048;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

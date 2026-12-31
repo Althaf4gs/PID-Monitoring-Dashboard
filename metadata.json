@@ -1,0 +1,6 @@
+{
+  "name": "PID Monitor",
+  "description": "Real-time PID controller monitoring and tuning dashboard for ESP32 robots using Web Bluetooth (BLE).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
